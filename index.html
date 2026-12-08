@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#160d1a">
+
+    <title>The Pink VHS</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- VHS Visual Effects -->
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vhs-noise" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <main id="game-container">
+
+        <!-- TITLE SCREEN -->
+        <section id="title-screen" class="screen active">
+
+            <div class="vhs-header">
+                <span>▶ PLAY</span>
+                <span>SP 00:00:00</span>
+            </div>
+
+            <div class="title-content">
+
+                <!-- Pink VHS Cassette -->
+                <div class="cassette">
+                    <div class="cassette-label">
+                        <strong>FOR ABBYVG.</strong>
+                        <small>DO NOT REWIND.</small>
+                    </div>
+
+                    <div class="cassette-window">
+                        <div class="reel"></div>
+                        <div class="reel"></div>
+                    </div>
+                </div>
+
+                <p class="game-edition">
+                    AN INTERACTIVE HORROR EXPERIENCE
+                </p>
+
+                <h1 class="game-title">
+                    THE PINK VHS
+                </h1>
+
+                <p class="tagline">
+                    Across every timeline, I find you.
+                </p>
+
+                <div class="game-menu">
+
+                    <button id="new-game-btn">
+                        ▶ NEW GAME
+                    </button>
+
+                    <button id="continue-btn" disabled>
+                        CONTINUE
+                    </button>
+
+                    <button id="credits-btn">
+                        CREDITS
+                    </button>
+
+                </div>
+
+                <p class="dedication">
+                    Exclusively made for AbbyVG.
+                </p>
+
+            </div>
+
+            <div class="vhs-footer">
+                <span>DEC. 08 2006</span>
+                <span>03:33 AM</span>
+            </div>
+
+        </section>
+
+        <!-- CHAPTER INTRODUCTION -->
+        <section id="chapter-intro" class="screen" hidden>
+
+            <div class="chapter-content">
+
+                <p id="chapter-number">
+                    CHAPTER 01
+                </p>
+
+                <h2 id="chapter-title">
+                    DO NOT REWIND
+                </h2>
+
+                <p id="chapter-date">
+                    December 8, 2006 — 3:33 AM
+                </p>
+
+                <button id="begin-chapter-btn">
+                    BEGIN
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MAIN GAME SCREEN -->
+        <section id="game-screen" class="screen" hidden>
+
+            <header class="game-hud">
+
+                <span id="current-chapter">
+                    CHAPTER 01
+                </span>
+
+                <span id="game-time">
+                    03:33 AM
+                </span>
+
+                <button id="sound-btn" aria-label="Toggle sound">
+                    🔊
+                </button>
+
+            </header>
+
+            <!-- Interactive Environment -->
+            <div id="environment">
+
+                <div id="room-background"></div>
+
+                <div id="interactive-objects"></div>
+
+                <!-- VHS Recording Overlay -->
+<div id="vhs-player" hidden>
+
+    <div id="crt-display">
+
+        <div class="crt-status">
+            <span>▶ PLAY</span>
+            <span id="tape-counter">00:00:00</span>
+        </div>
+
+        <div id="vhs-footage"></div>
+
+        <div id="vhs-caption"></div>
+
+    </div>
+
+</div>
+
+<div id="vhs-controls" hidden>
+    <button id="vhs-replay-btn">↻ REPLAY</button>
+    <button id="vhs-return-btn">EXIT TV</button>
+</div>
+
+            </div>
+
+            <!-- Current Objective -->
+
+<!-- ABBYVG'S COMPUTER -->
+
+<div id="computer-overlay" hidden>
+
+    <div class="computer-window">
+
+        <div class="computer-titlebar">
+            <span>AbbyVG's Computer</span>
+            <button id="computer-close-btn">×</button>
+        </div>
+
+        <!-- LOGIN SCREEN -->
+
+        <div id="computer-login">
+
+            <div class="login-avatar">👽</div>
+
+            <h2>Welcome, AbbyVG</h2>
+
+            <p>Enter your access code.</p>
+
+            <input
+                id="computer-password"
+                type="password"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder="••••"
+                autocomplete="off"
+                aria-label="Four-digit access code"
+            >
+
+            <button id="computer-unlock-btn">
+                LOG IN →
+            </button>
+
+            <p id="login-error" aria-live="polite"></p>
+
+        </div>
+
+        <!-- CLASSIFIED DOCUMENT -->
+
+        <div id="classified-document" hidden>
+
+            <div class="document-header">
+                DEPARTMENT OF EXTRATERRESTRIAL RESEARCH
+            </div>
+
+            <h2 class="classified-stamp">
+                TOP SECRET
+            </h2>
+
+            <p>CASE FILE: ABBYVG-2006</p>
+
+            <hr>
+
+            <p><strong>SUBJECT:</strong> AbbyVG</p>
+            <p><strong>INTELLIGENCE:</strong> Exceptionally high</p>
+            <p><strong>FAVOURITE COLOUR:</strong> Pink</p>
+            <p><strong>THREAT LEVEL:</strong> Harmless</p>
+            <p><strong>EXTRATERRESTRIAL INTEREST:</strong> Confirmed</p>
+
+            <hr>
+
+            <h3>ANOMALY DETECTED</h3>
+
+            <p>
+                An unidentified entity has repeatedly
+                attempted to establish contact with
+                AbbyVG across multiple timelines.
+            </p>
+
+            <p>
+                Every observed attempt has led to
+                the same individual.
+            </p>
+
+            <p>
+                PROBABILITY OF COINCIDENCE: 0.00001%
+            </p>
+
+            <p class="classified-warning">
+                WARNING: FIRST CONTACT IMMINENT.
+            </p>
+
+            <button id="document-done-btn">
+                CLOSE DOCUMENT
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ABBYVG'S FLIP PHONE -->
+
+<div id="phone-overlay" hidden>
+
+    <div class="flip-phone">
+
+        <div class="phone-speaker"></div>
+
+        <div class="phone-display">
+
+            <div class="phone-status">
+                <span>NO SIGNAL</span>
+                <span>03:33</span>
+            </div>
+
+            <div class="phone-notification">
+                ✉ 1 NEW MESSAGE
+            </div>
+
+            <p class="sms-sender">
+                UNKNOWN SENDER
+            </p>
+
+            <div class="sms-message">
+
+                <p>Hi, AbbyVG.</p>
+
+                <p>
+                    Apparently, finding someone as awesome
+                    as you required bending the laws of
+                    the universe.
+                </p>
+
+                <p>Check the TV one last time. :)</p>
+
+            </div>
+
+        </div>
+
+        <div class="phone-hinge"></div>
+
+        <div class="phone-navigation">
+
+            <button id="phone-close-btn">
+                BACK
+            </button>
+
+            <button id="phone-read-btn">
+                OK
+            </button>
+
+        </div>
+
+        <div class="phone-keypad">
+            <span>1</span>
+            <span>2 <small>ABC</small></span>
+            <span>3 <small>DEF</small></span>
+            <span>4 <small>GHI</small></span>
+            <span>5 <small>JKL</small></span>
+            <span>6 <small>MNO</small></span>
+            <span>7 <small>PQRS</small></span>
+            <span>8 <small>TUV</small></span>
+            <span>9 <small>WXYZ</small></span>
+            <span>*</span>
+            <span>0</span>
+            <span>#</span>
+        </div>
+
+        <p class="phone-brand">ABBYVG MOBILE</p>
+
+    </div>
+
+</div>
+
+
+            <div class="objective-box">
+
+                <span class="objective-label">
+                    CURRENT OBJECTIVE
+                </span>
+
+                <p id="objective-text">
+                    Investigate the television.
+                </p>
+
+            </div>
+
+            <!-- Character Dialogue -->
+            <div id="dialogue-box" aria-live="polite">
+
+                <p id="speaker-name">
+                    AbbyVG
+                </p>
+
+                <p id="dialogue-text">
+                    Why is the TV on?
+                </p>
+
+                <button id="next-dialogue-btn">
+                    NEXT ▸
+                </button>
+
+            </div>
+
+            <!-- Inventory and Navigation -->
+            <nav class="game-controls">
+
+                <button id="inventory-btn">
+                    INVENTORY
+                </button>
+
+                <button id="journal-btn">
+                    JOURNAL
+                </button>
+
+                <button id="pause-btn">
+                    MENU
+                </button>
+
+            </nav>
+
+        </section>
+
+
+
+<!-- FINAL ENDING SCREEN -->
+
+<section id="ending-screen" class="screen" hidden>
+
+    <div class="ending-content">
+
+        <div class="ending-heart">♡</div>
+
+        <p class="ending-status">
+            FIRST CONTACT SUCCESSFUL
+        </p>
+
+        <h2>Hi, AbbyVG.</h2>
+
+        <div class="ending-letter">
+
+            <p>
+                Of all the possible universes, timelines,
+                and versions of reality, I'm particularly
+                glad I exist in the one where I get to know you.
+            </p>
+
+            <p>
+                Government conspiracies included.
+                Alien Invasions entirely possible.
+                Glitch in the universe also possible.
+                Spiritual realm and rabbit holes I get to explore with you
+            </p>
+
+            <p>
+                And two exceptionally awesome individuals
+                who somehow found each other!
+            </p>
+
+            <p>
+                Thank you for being you.
+            </p>
+
+            <p class="ending-signature">
+                Yours and yours and yours ONLY,<br>
+                Chadley Marié
+            </p>
+
+        </div>
+
+        <div class="completion-stamp">
+            ✓ THE PINK VHS — COMPLETED
+        </div>
+
+        <button id="ending-menu-btn">
+            RETURN TO MENU
+        </button>
+
+    </div>
+
+</section>
+
+
+        <!-- CREDITS SCREEN -->
+        <section id="credits-screen" class="screen" hidden>
+
+            <div class="credits-content">
+
+                <h2>CREDITS</h2>
+
+                <p>THE PINK VHS</p>
+
+                <p>Starring</p>
+                <h3>AbbyVG</h3>
+
+                <p>Created and developed by</p>
+                <h3>Chadley Marié</h3>
+
+                <p>
+                    No aliens were harmed in the making
+                    of this game.
+                </p>
+
+                <button id="back-btn">
+                    RETURN
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
